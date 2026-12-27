@@ -75,6 +75,39 @@
             margin-bottom: 20px;
         }
 
+        .role-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .role-option input {
+            width: auto;
+            margin: 0;
+        }
+
+        .role-group {
+            border: 0;
+        }
+
+        .role-group legend {
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
         label {
             display: block;
             margin-bottom: 8px;
@@ -197,6 +230,27 @@
         <form method="POST">
 
             {% csrf_token %}
+
+            <fieldset class="form-group role-group">
+                <legend>Login as</legend>
+                <div class="role-options">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="customer"
+                               {% if selected_role == 'customer' %}checked{% endif %} required>
+                        Customer
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="bank"
+                               {% if selected_role == 'bank' %}checked{% endif %}>
+                        Banker
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="admin"
+                               {% if selected_role == 'admin' %}checked{% endif %}>
+                        Admin
+                    </label>
+                </div>
+            </fieldset>
 
             <div class="form-group">
 

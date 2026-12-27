@@ -56,7 +56,7 @@ to their assigned role.
 The project is organized into Django applications for the following
 areas:
 
--   `login` -- user registration, login, and role-based access.
+-   `login` -- user registration, role selection at login, and role-based access for customers, bank staff, and admins.
 -   `account_type` -- account type management.
 -   `accounts` -- customer bank account management.
 -   `transactions` -- money transfer and transaction records.
@@ -140,6 +140,9 @@ python manage.py runserver
 
 Open the local development address shown in the terminal (normally
 `http://127.0.0.1:8000/`) in your browser.
+
+At login, select whether you are signing in as a customer, banker, or
+admin. The selected role must match the role assigned to your account.
 
 ## Repository Structure
 

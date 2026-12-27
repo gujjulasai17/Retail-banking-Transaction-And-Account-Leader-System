@@ -92,16 +92,21 @@ def login_view(request):
 
         email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
+        selected_role = request.POST.get('role', '')
 
         if not email or not password:
             messages.error(request, 'Please enter email and password.')
-            return render(request, 'login.html')
+            return render(request, 'login.html', {'selected_role': selected_role})
+
+        if selected_role not in {'customer', 'bank', 'admin'}:
+            messages.error(request, 'Please select a valid account type.')
+            return render(request, 'login.html', {'selected_role': selected_role})
 
         user = Login.objects.filter(email=email).first()
 
         if user is None:
             messages.error(request, 'Invalid email or password.')
-            return render(request, 'login.html')
+            return render(request, 'login.html', {'selected_role': selected_role})
 
         try:
             password_valid = bcrypt.checkpw(
@@ -113,11 +118,15 @@ def login_view(request):
 
         if not password_valid:
             messages.error(request, 'Invalid email or password.')
-            return render(request, 'login.html')
+            return render(request, 'login.html', {'selected_role': selected_role})
 
         if user.status.lower() != 'active':
             messages.error(request, 'Your account is not active. Contact the bank.')
-            return render(request, 'login.html')
+            return render(request, 'login.html', {'selected_role': selected_role})
+
+        if user.role != selected_role:
+            messages.error(request, 'Invalid email or password.')
+            return render(request, 'login.html', {'selected_role': selected_role})
 
         request.session.cycle_key()
 
